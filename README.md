@@ -1,16 +1,29 @@
 # Python Calculator
 
-A simple Python project with functions for addition, subtraction, and multiplication.
+A simple Python project with a `Calculator` class for addition, subtraction,
+multiplication, and division.
 
-The `multiply(a, b)` function returns the product of two numbers. The `main.py`
-script demonstrates it along with the addition and subtraction functions.
+Create a `Calculator` instance and call its `add(a, b)`, `subtract(a, b)`,
+`multiply(a, b)`, or `divide(a, b)` method. Division by zero raises
+`ZeroDivisionError`.
 
 ## Run
 
 From this directory, run:
 
 ```bash
-python3 main.py
+python3 -m venv .venv
+source .venv/bin/activate
+python main.py
 ```
 
-The script demonstrates all three operations using two example numbers.
+The script demonstrates addition, subtraction, and multiplication using two
+example numbers.
+
+## Test
+
+Run the built-in test suite with:
+
+```bash
+python -m unittest discover -s tests
+```
