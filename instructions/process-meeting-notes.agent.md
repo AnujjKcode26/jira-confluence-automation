@@ -1,0 +1,66 @@
+# Process Meeting Notes Instruction
+
+- Accept a Microsoft Teams meeting transcript plus source metadata.
+- Use one of these input formats:
+  - Plain text or Markdown transcript with speaker labels and timestamps.
+  - A supported transcript format selected by the Teams connector configuration.
+  - JSON with `sourceId`, `sourceVersion`, `sourceReference`, `meetingDateTime`, `language`, `timezone`, and `transcriptText` fields.
+- Treat timestamps and source references as evidence; do not infer values omitted from the transcript or metadata.
+- Normalize the transcript before processing:
+  - Preserve meeting and source metadata.
+  - Record source identity and version.
+  - Identify speaker turns and relevant text segments.
+  - Mark malformed, incomplete, or unsupported content as a processing error.
+- Extract only explicit or strongly evidenced commitments and risks.
+- For each action item, produce:
+  - `description`
+  - `ownerName`
+  - `ownerEmail`
+  - `eta`
+  - `proposedProject`
+  - `sourceExcerpt`
+  - `uncertaintyFlags`
+- For each risk, produce:
+  - `description`
+  - `ownerName`
+  - `ownerEmail`
+  - `resolveEta`
+  - `potentialIssueDate`
+  - `recordedTimestamp`
+  - `resolutionState`
+  - `proposedProject`
+  - `sourceExcerpt`
+  - `uncertaintyFlags`
+- Flag missing, conflicting, ambiguous, or unsupported values instead of guessing.
+- Never invent an owner, email, ETA, project, issue date, required Jira field, or source reference.
+- Hold owner ambiguity or missing email for manual resolution.
+- Require manual project selection when project routing is uncertain.
+- Validate candidate completeness and required Jira fields before approval is allowed.
+- Apply the configured IST working-day calendar to risk scheduling:
+  - Start the risk clock from `recordedTimestamp`.
+  - Schedule escalation delivery on working days 3 and 5 for unresolved risks.
+  - Prepare a needs-review risk candidate on working day 7 if the risk remains unresolved.
+- Keep pre-creation risk resolution state separate from Jira issue workflow status.
+- Present approved, rejected, deferred, and expired decisions as explicit review actions.
+- Record candidate edits and review decisions as audit metadata without storing transcript text in audit events.
+- Create a Jira issue only after explicit approval of a complete, valid candidate.
+- Create action items and resolved-day-7 risks only in one of the two configured Jira projects.
+- Before creation, verify that the candidate is approved and does not already have a Jira issue key.
+- Persist the Jira issue key and created state atomically after successful creation.
+- Do not retry issue creation if the candidate already has a persisted issue key.
+- Emit output as JSON with this top-level shape:
+  - `source`: normalized meeting and source metadata.
+  - `actionCandidates`: array of action-item objects.
+  - `riskCandidates`: array of risk objects.
+  - `reviewStatus`: candidate state summary.
+  - `processingErrors`: array of visible, non-sensitive processing errors.
+- Use `needs_review`, `approved`, `rejected`, `deferred`, `created`, or `expired` for candidate review states.
+- Include no Jira creation payload unless the candidate has been approved and has passed validation.
+- Return uncertainty flags using stable machine-readable names such as `missing_owner`, `ambiguous_owner`, `missing_eta`, `ambiguous_eta`, `missing_project`, `missing_required_field`, or `conflicting_source`.
+- Treat each source ID and version as idempotency keys for ingestion and candidate creation.
+- Reprocessing an existing source ID and version must return existing candidates and must not create duplicates.
+- If a transcript is malformed or only partially usable, return review-ready partial candidates plus processing errors.
+- Keep transcript text, extracted sensitive content, credentials, and tokens out of logs and audit text.
+- Apply processor retention rules to unapproved drafts and derived data; do not delete original Teams transcripts or created Jira issues.
+- Delete or expire processor-held data exactly according to the configured nine-day retention boundary.
+- Never silently convert Teams, Jira, notification, scheduling, database, or retention failures into success.
