@@ -1,12 +1,18 @@
 {
   "servers": {
-    "echo-windows": {
-      "command": "powershell",
+    "echo-everything": {
+      "command": "/usr/local/bin/npx",
       "args": [
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        "./path/to/mcp-echo.ps1"
+        "-y",
+        "@modelcontextprotocol/server-everything"
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "${workspaceFolder}/work/module03-task"
       ]
     }
   }
