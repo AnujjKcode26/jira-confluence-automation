@@ -1,0 +1,91 @@
+{
+  "source": {
+    "sourceId": "TEAMS-MTG-001",
+    "sourceVersion": "1.0",
+    "sourceReference": "training/sample-meeting-001",
+    "meetingDateTime": "2026-12-24T10:00:00+05:30",
+    "language": "en",
+    "timezone": "Asia/Kolkata",
+    "speakerTurnCount": 4
+  },
+  "actionCandidates": [
+    {
+      "description": "complete database migration testing by 29 December",
+      "ownerName": "Raj Mehta",
+      "ownerEmail": null,
+      "eta": "29 December",
+      "proposedProject": null,
+      "sourceExcerpt": "10:00:00 Raj Mehta: We need to complete database migration testing by 29 December. I will take ownership of this activity.",
+      "uncertaintyFlags": [
+        "missing_owner_email",
+        "missing_project"
+      ],
+      "reviewStatus": "needs_review"
+    },
+    {
+      "description": "coordinate with the infrastructure team and provide an update by 28 December",
+      "ownerName": "Raj Mehta",
+      "ownerEmail": null,
+      "eta": "28 December",
+      "proposedProject": null,
+      "sourceExcerpt": "10:04:00 Raj Mehta: I will coordinate with the infrastructure team and provide an update by 28 December.",
+      "uncertaintyFlags": [
+        "missing_owner_email",
+        "missing_project"
+      ],
+      "reviewStatus": "needs_review"
+    }
+  ],
+  "riskCandidates": [
+    {
+      "description": "API integration is currently blocked because the development environment is not ready.",
+      "ownerName": null,
+      "ownerEmail": null,
+      "resolveEta": null,
+      "potentialIssueDate": null,
+      "recordedTimestamp": "2026-12-24T10:02:00+05:30",
+      "resolutionState": "unresolved",
+      "proposedProject": null,
+      "sourceExcerpt": "10:02:00 Priya Sharma: API integration is currently blocked because the development environment is not ready.",
+      "uncertaintyFlags": [
+        "missing_owner",
+        "missing_owner_email",
+        "missing_eta",
+        "missing_project",
+        "missing_issue_date"
+      ],
+      "reviewStatus": "needs_review"
+    },
+    {
+      "description": "We have a potential production deployment risk. The deployment may be delayed because the infrastructure dependency is unresolved. We have not yet identified the person responsible for resolving this risk.",
+      "ownerName": null,
+      "ownerEmail": null,
+      "resolveEta": null,
+      "potentialIssueDate": null,
+      "recordedTimestamp": "2026-12-24T10:06:00+05:30",
+      "resolutionState": "unresolved",
+      "proposedProject": null,
+      "sourceExcerpt": "10:06:00 Amit Verma: We have a potential production deployment risk. The deployment may be delayed because the infrastructure dependency is unresolved. We have not yet identified the person responsible for resolving this risk.",
+      "uncertaintyFlags": [
+        "missing_owner",
+        "missing_owner_email",
+        "missing_eta",
+        "missing_project",
+        "missing_issue_date"
+      ],
+      "reviewStatus": "needs_review"
+    }
+  ],
+  "reviewStatus": {
+    "totalCandidates": 4,
+    "byState": {
+      "needs_review": 4,
+      "approved": 0,
+      "rejected": 0,
+      "deferred": 0,
+      "created": 0,
+      "expired": 0
+    }
+  },
+  "processingErrors": []
+}

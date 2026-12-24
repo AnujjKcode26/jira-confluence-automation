@@ -22,9 +22,9 @@ Dependencies on configuration decisions in sections 12 and 13 must be resolved b
 - [ ] **MUST** Add environment-based configuration for tenant IDs, endpoints, secrets, project keys, issue types, polling interval, retention period, timezone, and notification recipients.
 - [ ] **MUST** Add a secrets abstraction and verify that credentials are read only from the approved secrets store or local-development environment variables.
 - [ ] **MUST** Configure structured operational logging that excludes transcript text, extracted sensitive content, credentials, and tokens.
-- [ ] **MUST** Add a migration mechanism and initialize the database for transcripts, candidates, review/audit events, and issue keys.
+- [ ] **MUST** Add a migration mechanism and initialize the database for transcripts, candidates, review/audit events, and issue keys. (GitHub issue #2)
 - [ ] **MUST** Define configuration and schema validation that fails startup when required integrations or project mappings are missing.
-- [ ] **MUST** Create synthetic or anonymized fixture transcripts for development and tests.
+- [ ] **MUST** Create synthetic or anonymized fixture transcripts for development and tests. (GitHub issue #3)
 
 ### Configuration decisions - Must
 
@@ -44,7 +44,7 @@ Dependencies on configuration decisions in sections 12 and 13 must be resolved b
 - [ ] **SHOULD** Configure CI to run formatting, linting, unit tests, migrations, and security checks.
 - [ ] **SHOULD** Add infrastructure as code for the application, scheduler, database, secrets, networking, and notification integrations.
 - [ ] **SHOULD** Establish metrics, health checks, dashboards, and alert destinations.
-- [ ] **SHOULD** Create an operator-runbook skeleton covering connector, Jira, and retention failures.
+- [ ] **SHOULD** Create an operator-runbook skeleton covering connector, Jira, and retention failures. (GitHub issues #1, #4)
 
 ## 2. Core Features
 

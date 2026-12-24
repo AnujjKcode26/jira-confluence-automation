@@ -1,0 +1,89 @@
+{
+  "source": {
+    "sourceId": "TEAMS-MTG-002",
+    "sourceVersion": "1.0",
+    "sourceReference": "training/sample-meeting-002",
+    "meetingDateTime": "2026-12-24T11:00:00+05:30",
+    "language": "en",
+    "timezone": "Asia/Kolkata",
+    "speakerTurnCount": 3
+  },
+  "actionCandidates": [
+    {
+      "description": "finalize the vendor security questionnaire by 30 December for project key: ORION",
+      "ownerName": "Elena Park",
+      "ownerEmail": null,
+      "eta": "30 December",
+      "proposedProject": "ORION",
+      "sourceExcerpt": "11:00:00 Elena Park: I will finalize the vendor security questionnaire by 30 December for project key: ORION.",
+      "uncertaintyFlags": [
+        "missing_owner_email"
+      ],
+      "reviewStatus": "needs_review"
+    },
+    {
+      "description": "schedule the payment gateway certification review by 31 December",
+      "ownerName": "Marcus Lee",
+      "ownerEmail": null,
+      "eta": "31 December",
+      "proposedProject": null,
+      "sourceExcerpt": "11:03:00 Marcus Lee: I will schedule the payment gateway certification review by 31 December.",
+      "uncertaintyFlags": [
+        "missing_owner_email",
+        "missing_project"
+      ],
+      "reviewStatus": "needs_review"
+    }
+  ],
+  "riskCandidates": [
+    {
+      "description": "Risk: payment gateway certification could be delayed because the external sandbox access is not ready.",
+      "ownerName": null,
+      "ownerEmail": null,
+      "resolveEta": null,
+      "potentialIssueDate": null,
+      "recordedTimestamp": "2026-12-24T11:05:00+05:30",
+      "resolutionState": "unresolved",
+      "proposedProject": null,
+      "sourceExcerpt": "11:05:00 Elena Park: Risk: payment gateway certification could be delayed because the external sandbox access is not ready.",
+      "uncertaintyFlags": [
+        "missing_owner",
+        "missing_owner_email",
+        "missing_eta",
+        "missing_project",
+        "missing_issue_date"
+      ],
+      "reviewStatus": "needs_review"
+    },
+    {
+      "description": "This risk may occur around 2 January. The team has not identified who will resolve the sandbox access dependency.",
+      "ownerName": null,
+      "ownerEmail": null,
+      "resolveEta": null,
+      "potentialIssueDate": "2 January",
+      "recordedTimestamp": "2026-12-24T11:05:00+05:30",
+      "resolutionState": "unresolved",
+      "proposedProject": null,
+      "sourceExcerpt": "11:05:00 Elena Park: This risk may occur around 2 January. The team has not identified who will resolve the sandbox access dependency.",
+      "uncertaintyFlags": [
+        "missing_owner",
+        "missing_owner_email",
+        "missing_eta",
+        "missing_project"
+      ],
+      "reviewStatus": "needs_review"
+    }
+  ],
+  "reviewStatus": {
+    "totalCandidates": 4,
+    "byState": {
+      "needs_review": 4,
+      "approved": 0,
+      "rejected": 0,
+      "deferred": 0,
+      "created": 0,
+      "expired": 0
+    }
+  },
+  "processingErrors": []
+}
